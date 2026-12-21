@@ -83,8 +83,9 @@ loadList(SITE.imagesDir,'images.json',isImg,'IMAGES').then(list=>{
  const n=SITE.sketchCount>0?Math.min(SITE.sketchCount,list.length):list.length;
  const shown=[...list].sort(()=>Math.random()-.5).slice(0,n);
  const side=Math.random()<.5?0:1;
- const spot=(im,i)=>{const W=innerWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight),M=$('main').getBoundingClientRect(),w=im.offsetWidth||140,h=im.offsetHeight||220,r=(a,b)=>a+Math.random()*Math.max(0,b-a);
-  let x;if(M.left>=w+30){const gap=20;x=i%2?M.right+gap:M.left-gap-w}else x=r(0,W-w);
+ const spot=(im,i)=>{im.style.display='';const W=innerWidth,H=Math.max(document.documentElement.scrollHeight,innerHeight),M=$('main').getBoundingClientRect(),w=im.offsetWidth||140,h=im.offsetHeight||220,r=(a,b)=>a+Math.random()*Math.max(0,b-a);
+  if(W<=1100||M.left<w+30){im.style.display='none';return}
+  let x;{const gap=20;x=i%2?M.right+gap:M.left-gap-w}
   const rows=Math.ceil(n/2),row=Math.floor(i/2),last=rows<=2?(H-h)/2:H-h-60;let y=rows>1?90+row*(last-90)/(rows-1):90;
   y=Math.min(Math.max(90,y),H-h-12);
   im.style.setProperty('--l',Math.round(x)+'px');im.style.setProperty('--t',Math.round(y)+'px');im.style.setProperty('--rot',(Math.random()*8-4).toFixed(1)+'deg')};
