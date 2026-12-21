@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>throwvoid</title>
+<meta name="description" content="somewhere between midnight thoughts and endless echoes. drifting through the void.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="throwvoid">
+<meta property="og:description" content="somewhere between midnight thoughts and endless echoes. drifting through the void.">
+<meta property="og:image" content="https://i.pinimg.com/736x/0a/56/db/0a56db4bb6a2805d3e78582c1b62dad5.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="contrast">
+
+<div id="intro" tabindex="0">
+  <small>click anywhere or press any key to skip</small>
+  <h1>throwvoid</h1>
+  <p>say it to the void.</p>
+  <button type="button">enter</button>
+</div>
+
+<nav>
+  <a href="#home">home</a><a href="#music">music</a><a href="#links">links</a>
+  <button data-open="burn">◼ void box</button><button data-open="moon">☾ moon</button><button data-open="termw">&gt;_ term</button>
+</nav>
+
+<main>
+<div class="hero" id="home">
+  <div class="name-row"><h1>throwvoid</h1><span class="status-dot offline" id="statusDot"></span></div>
+  <p class="whisper" id="whisper">drifting through the void.</p>
+  <p class="note" id="note" hidden></p>
+  <div class="acts">
+    <div class="card act" id="spotifyCard" hidden><img id="spotifyImg" alt="" hidden>
+      <div><small><span id="spotifyTag">listening</span> <span id="spotifyTime"></span></small><b id="spotifyTitle"></b><span id="spotifySub"></span></div></div>
+    <div class="card act" id="gameCard" hidden><img id="gameImg" alt="" hidden>
+      <div><small><span id="gameTag">playing</span> <span id="gameTime"></span></small><b id="gameTitle"></b><span id="gameSub"></span></div></div>
+  </div>
+  <p class="stats" id="clockTime">--:--</p>
+</div>
+
+<div class="sketches" id="sketches"></div>
+
+<section id="music">
+  <h2>♫ music</h2>
+  <p>tap any song to play it</p>
+  <div class="bar">
+    <button id="loop">↻ loop</button><button id="auto" class="on">⏭ auto</button><button id="shuf">⇄ shuffle</button>
+  </div>
+  <ul id="songs"></ul>
+</section>
+
+<section id="links">
+  <h2>connect</h2>
+  <div class="bar" id="social"></div>
+</section>
+
+<p class="bar">
+  <span>THEME</span>
+  <button data-theme="normal">normal</button><button data-theme="vhs">vhs</button>
+  <button data-theme="contrast" class="on">contrast</button><button data-theme="invert">invert</button>
+  <button id="lights">☾ lights off</button>
+</p>
+
+<footer>© throwvoid<br>made of static &amp; noise</footer>
+</main>
+
+<div class="card" id="np">
+  <div class="np-top"><img id="npimg" alt="" src="default.svg"><div class="np-meta"><strong id="npt">Title</strong><small id="npn"></small></div></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="seek">
+  <div class="np-times"><span id="tm">0:00</span><span id="dur">0:00</span></div>
+  <div class="bar np-ctl"><button id="prev" aria-label="previous">⏮</button><button id="pp" aria-label="play / pause">❚❚</button><button id="next" aria-label="next">⏭</button></div>
+</div>
+
+<div class="win" id="burn"><div class="card"><header><strong>◼ void box</strong><button data-close>✕</button></header>
+  <p>write something heavy and throw it into the void. nothing is saved anywhere.</p>
+  <textarea id="bt" rows="5"></textarea>
+  <p class="bar"><button id="bb">◼ throw it</button><button id="bc">clear</button></p>
+  <div id="ash">ready when you are.</div></div></div>
+
+<div class="win" id="moon"><div class="card"><header><strong>☾ moon phase</strong><button data-close>✕</button></header>
+  <h3 id="mname"></h3><canvas id="mc" width="240" height="240" style="max-width:240px;display:block;margin:auto"></canvas></div></div>
+
+<div class="win" id="termw"><div class="card"><header><strong>&gt;_ throwvoid terminal</strong><button data-close>✕</button></header>
+  <div id="term"><div id="out">type `help` to see available commands...</div>throwvoid@void:~$ <input id="cmd" type="text" autocomplete="off"></div></div></div>
+
+<audio id="player"></audio>
+<div class="bar" id="volbar">
+  <span>vol</span><button id="vm">−</button><button id="vp">+</button><span id="vol">55%</span>
+</div>
+
+<script src="playlist.js"></script>
+<script src="images.js"></script>
+<script src="covers.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
